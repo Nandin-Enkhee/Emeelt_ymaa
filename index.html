@@ -100,6 +100,8 @@ button:hover {
     display: none !important;
   }
   body {
+    font-size: 18px;  /* Томруулсан */
+    line-height: 1.5; /* Мөр хоорондын зай нэмэгдүүлнэ */
     background:white;
     margin:0;
   }
@@ -111,6 +113,7 @@ button:hover {
     max-width:100%;
   }
   .receipt {
+    font-size: 18px;
     border:none;
     page-break-inside:avoid;
     margin:0;
@@ -120,7 +123,10 @@ button:hover {
     display: none !important;
   }
   @page {
-    margin:5mm;
+    margin:10mm;
+  }
+  .page-break {
+    page-break-after: always;
   }
 }
 </style>
@@ -298,7 +304,7 @@ function generateReceipt() {
         <p><strong>Нийт жин:</strong> ${totalWeight} кг</p>
         <p><strong>Дундаж жин:</strong> ${avgTotal} кг × ${price.toLocaleString()} ₮ = ${totalSum.toLocaleString()} ₮</p>
         <p><strong>Бойны хөлс:</strong> ${totalGoats} × ${slaughterPerHead.toLocaleString()} ₮ = -${slaughterFee.toLocaleString()} ₮</p>
-        <p>Нийт авах дүн: ${totalSum.toLocaleString()} ₮ - ${slaughterFee.toLocaleString()} ₮ = ${finalSum.toLocaleString()} ₮</p>
+        <p>Нийт дүн: ${totalSum.toLocaleString()} ₮ - ${slaughterFee.toLocaleString()} ₮ = ${finalSum.toLocaleString()} ₮</p>
         <p>Малчны гарын үсэг: _________________________________</p>
         <p>Хүлээн авсан: Эмээлт Эрдэнэ Трейд ХХК</p>
       </div>
